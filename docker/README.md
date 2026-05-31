@@ -6,6 +6,39 @@ Stack local: **PostgreSQL**, **API** (`microrm-api`), **API Gateway** (`microrm-
 
 
 
+## Arranque con Docker Desktop (recomendado)
+
+
+
+1. Abre **Docker Desktop** y espera a que esté “running”.
+2. En `docker/`, copia variables y levanta todo:
+
+```powershell
+
+cd docker
+
+copy env.example .env
+
+# Edita .env si hace falta (Auth0, Brevo, etc.)
+
+docker compose up -d --build
+
+```
+
+3. Comprueba que los contenedores estén **healthy** (sobre todo `microrm-api` y `microrm-gateway`):
+
+```powershell
+
+docker compose ps
+
+```
+
+4. **FrontMicroRm** (`npm run dev`): **no** definas `VITE_PROXY_API_TARGET` ni `VITE_PROXY_ACTUATOR_TARGET` en `.env`. El proxy por defecto ya apunta a `http://localhost:8080` (`/api`) y `http://localhost:8081` (`/actuator`), que son los puertos que publica este compose en tu máquina.
+
+5. Si acabas de cambiar imágenes o redes y el front sigue fallando, reinicia el WAF: `docker compose restart microrm-waf` (ver más abajo).
+
+
+
 ## Arranque
 
 
