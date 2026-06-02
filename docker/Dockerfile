@@ -22,7 +22,8 @@ ARG MODULE=microrm-api
 RUN ./mvnw -pl "${MODULE}" -am package -DskipTests -B -q
 
 FROM eclipse-temurin:26-jre-alpine
-RUN apk add --no-cache curl
+ENV TZ=America/Bogota
+RUN apk add --no-cache curl tzdata
 
 WORKDIR /app
 ARG MODULE=microrm-api
@@ -35,4 +36,4 @@ EXPOSE ${APP_PORT}
 HEALTHCHECK --interval=15s --timeout=5s --retries=5 --start-period=60s \
 	CMD curl -fsS "http://127.0.0.1:${APP_PORT}/actuator/health" | grep -q '"status":"UP"' || exit 1
 
-ENTRYPOINT ["sh", "-c", "exec java -jar /app/app.jar"]
+ENTRYPOINT ["sh", "-c", "exec java -Duser.timezone=America/Bogota -jar /app/app.jar"]
