@@ -5,8 +5,7 @@ import co.hospital.MicroRM.crossscutting.messagescatalog.MessagesEnum;
 import co.hospital.MicroRM.features.muestra.getmuestra.application.inputport.GetMuestraInputPort;
 import co.hospital.MicroRM.features.muestra.registernewmuestra.application.inputport.RegisterNewMuestraInputPort;
 import co.hospital.MicroRM.features.muestra.updatemuestra.application.inputport.UpdateMuestraInputPort;
-import co.hospital.MicroRM.infrastructure.persistence.mapper.dto.MuestraResponse;
-import co.hospital.MicroRM.infrastructure.persistence.mapper.dto.RegisterMuestraRequest;
+import co.hospital.MicroRM.infrastructure.controller.muestra.mapper.RegisterMuestraRequestMapper;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
@@ -33,23 +32,26 @@ public class MuestraApiController {
 	private final RegisterNewMuestraInputPort registerNewMuestraInputPort;
 	private final GetMuestraInputPort getMuestraInputPort;
 	private final UpdateMuestraInputPort updateMuestraInputPort;
+	private final RegisterMuestraRequestMapper registerMuestraRequestMapper;
 	private final MessageCatalog messageCatalog;
 
 	public MuestraApiController(
 			RegisterNewMuestraInputPort registerNewMuestraInputPort,
 			GetMuestraInputPort getMuestraInputPort,
 			UpdateMuestraInputPort updateMuestraInputPort,
+			RegisterMuestraRequestMapper registerMuestraRequestMapper,
 			MessageCatalog messageCatalog) {
 		this.registerNewMuestraInputPort = registerNewMuestraInputPort;
 		this.getMuestraInputPort = getMuestraInputPort;
 		this.updateMuestraInputPort = updateMuestraInputPort;
+		this.registerMuestraRequestMapper = registerMuestraRequestMapper;
 		this.messageCatalog = messageCatalog;
 	}
 
 	@Operation(summary = "Registrar muestra", description = "Crea una muestra; el número de laboratorio se genera en servidor.")
 	@PostMapping
 	public ResponseEntity<RegisterNewMuestraResponse> registrar(@Valid @RequestBody RegisterMuestraRequest request) {
-		UUID id = registerNewMuestraInputPort.execute(request);
+		UUID id = registerNewMuestraInputPort.execute(registerMuestraRequestMapper.toInputPort(request));
 		String mensaje = messageCatalog.getUserMessage(MessagesEnum.MUESTRA_REGISTRADA_OK, LocaleContextHolder.getLocale());
 		return ResponseEntity.status(HttpStatus.CREATED)
 				.body(new RegisterNewMuestraResponse(MessagesEnum.MUESTRA_REGISTRADA_OK.getCode(), mensaje, id));
@@ -66,6 +68,6 @@ public class MuestraApiController {
 	public ResponseEntity<MuestraResponse> actualizar(
 			@PathVariable UUID id,
 			@Valid @RequestBody RegisterMuestraRequest request) {
-		return ResponseEntity.ok(MuestraResponse.from(updateMuestraInputPort.execute(id, request)));
+		return ResponseEntity.ok(MuestraResponse.from(updateMuestraInputPort.execute(id, registerMuestraRequestMapper.toInputPort(request))));
 	}
 }

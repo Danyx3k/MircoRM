@@ -3,7 +3,7 @@ package co.hospital.MicroRM.features.paciente.registernewpatient.application.inp
 import co.hospital.MicroRM.features.paciente.registernewpatient.application.inputport.RegisterNewPatientInputPort;
 import co.hospital.MicroRM.features.paciente.registernewpatient.application.usecase.RegisterNewPatientDomain;
 import co.hospital.MicroRM.features.paciente.registernewpatient.application.usecase.domain.RegisterNewPatientUseCase;
-import co.hospital.MicroRM.infrastructure.persistence.mapper.dto.RegisterPacienteRequest;
+import co.hospital.MicroRM.features.paciente.application.inputport.dto.RegisterPacienteInputTO;
 import org.springframework.stereotype.Service;
 
 import java.util.UUID;
@@ -18,7 +18,7 @@ public class RegisterNewPatientInteractor implements RegisterNewPatientInputPort
 	}
 
 	@Override
-	public UUID execute(RegisterPacienteRequest data) {
+	public UUID execute(RegisterPacienteInputTO data) {
 		RegisterNewPatientDomain domain = RegisterNewPatientDomain.from(data);
 		return useCase.execute(domain);
 	}

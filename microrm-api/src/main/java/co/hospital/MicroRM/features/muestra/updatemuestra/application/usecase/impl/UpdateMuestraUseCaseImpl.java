@@ -5,7 +5,7 @@ import co.hospital.MicroRM.crossscutting.messagescatalog.MessagesEnum;
 import co.hospital.MicroRM.features.muestra.registernewmuestra.application.usecase.domain.validator.ValidateRegisterNewMuestra;
 import co.hospital.MicroRM.features.muestra.updatemuestra.application.usecase.UpdateMuestraUseCase;
 import co.hospital.MicroRM.infrastructure.persistence.entity.MuestraEntity;
-import co.hospital.MicroRM.infrastructure.persistence.mapper.dto.RegisterMuestraRequest;
+import co.hospital.MicroRM.features.muestra.application.inputport.dto.RegisterMuestraInputTO;
 import co.hospital.MicroRM.infrastructure.persistence.repository.MuestraRepository;
 import co.hospital.MicroRM.infrastructure.persistence.repository.PacienteRepository;
 import co.hospital.MicroRM.infrastructure.persistence.sql.SitioAnatomicoJpaRepository;
@@ -39,7 +39,7 @@ public class UpdateMuestraUseCaseImpl implements UpdateMuestraUseCase {
 
 	@Override
 	@Transactional
-	public MuestraEntity execute(UUID id, RegisterMuestraRequest request) {
+	public MuestraEntity execute(UUID id, RegisterMuestraInputTO request) {
 		MuestraEntity existing = muestraRepository.findById(id)
 				.orElseThrow(() -> MicroRMException.of(MessagesEnum.MUESTRA_NO_ENCONTRADA));
 		MuestraEntity patch = new MuestraEntity();

@@ -1,6 +1,6 @@
 package co.hospital.MicroRM.features.paciente.registernewpatient.application.usecase;
 
-import co.hospital.MicroRM.infrastructure.persistence.mapper.dto.RegisterPacienteRequest;
+import co.hospital.MicroRM.features.paciente.application.inputport.dto.RegisterPacienteInputTO;
 
 import java.time.LocalDate;
 import java.util.UUID;
@@ -44,19 +44,19 @@ public final class RegisterNewPatientDomain {
 		this.observacionClinica = observacionClinica;
 	}
 
-	public static RegisterNewPatientDomain from(RegisterPacienteRequest request) {
+	public static RegisterNewPatientDomain from(RegisterPacienteInputTO input) {
 		return new RegisterNewPatientDomain(
 				UUID.randomUUID(),
-				trim(request.numeroIdentificacion()),
-				trim(request.nombre()),
-				trim(request.apellido()),
-				request.fechaNacimiento(),
-				trim(request.codigoTipoDocumento()),
-				trim(request.sexo()),
-				trim(request.codigoEps()),
-				emptyToNull(trimNullable(request.celular())),
-				emptyToNull(trimNullable(request.correo())),
-				emptyToNull(trimNullable(request.observacionClinica())));
+				trim(input.numeroIdentificacion()),
+				trim(input.nombre()),
+				trim(input.apellido()),
+				input.fechaNacimiento(),
+				trim(input.codigoTipoDocumento()),
+				trim(input.sexo()),
+				trim(input.codigoEps()),
+				emptyToNull(trimNullable(input.celular())),
+				emptyToNull(trimNullable(input.correo())),
+				emptyToNull(trimNullable(input.observacionClinica())));
 	}
 
 	private static String trim(String value) {

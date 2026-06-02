@@ -5,13 +5,9 @@ import co.hospital.MicroRM.crossscutting.messagescatalog.MessagesEnum;
 import co.hospital.MicroRM.crossscutting.exception.MicroRMException;
 import co.hospital.MicroRM.features.paciente.registernewpatient.application.inputport.RegisterNewPatientInputPort;
 import co.hospital.MicroRM.features.paciente.updatepatient.application.inputport.UpdatePacienteInputPort;
-import co.hospital.MicroRM.infrastructure.persistence.mapper.dto.PacienteBusquedaResponse;
-import co.hospital.MicroRM.infrastructure.persistence.mapper.dto.PacienteConMuestrasResponse;
-import co.hospital.MicroRM.infrastructure.persistence.mapper.dto.PacienteResponse;
-import co.hospital.MicroRM.infrastructure.persistence.mapper.dto.PacienteResumenResponse;
+import co.hospital.MicroRM.infrastructure.controller.paciente.mapper.RegisterPacienteRequestMapper;
 import co.hospital.MicroRM.infrastructure.persistence.query.BuscarPacientePorIdentificacionService;
 import co.hospital.MicroRM.infrastructure.persistence.query.ListPacientesConsultaService;
-import co.hospital.MicroRM.infrastructure.persistence.mapper.dto.RegisterPacienteRequest;
 import co.hospital.MicroRM.infrastructure.persistence.sql.PacienteJpaRepository;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
@@ -39,6 +35,7 @@ public class PacienteApiController {
 
 	private final RegisterNewPatientInputPort registerNewPatientInputPort;
 	private final UpdatePacienteInputPort updatePacienteInputPort;
+	private final RegisterPacienteRequestMapper registerPacienteRequestMapper;
 	private final ListPacientesConsultaService listPacientesConsultaService;
 	private final BuscarPacientePorIdentificacionService buscarPacientePorIdentificacionService;
 	private final PacienteJpaRepository pacienteJpaRepository;
@@ -48,6 +45,7 @@ public class PacienteApiController {
 	public PacienteApiController(
 			RegisterNewPatientInputPort registerNewPatientInputPort,
 			UpdatePacienteInputPort updatePacienteInputPort,
+			RegisterPacienteRequestMapper registerPacienteRequestMapper,
 			ListPacientesConsultaService listPacientesConsultaService,
 			BuscarPacientePorIdentificacionService buscarPacientePorIdentificacionService,
 			PacienteJpaRepository pacienteJpaRepository,
@@ -55,6 +53,7 @@ public class PacienteApiController {
 			Clock microRmClock) {
 		this.registerNewPatientInputPort = registerNewPatientInputPort;
 		this.updatePacienteInputPort = updatePacienteInputPort;
+		this.registerPacienteRequestMapper = registerPacienteRequestMapper;
 		this.listPacientesConsultaService = listPacientesConsultaService;
 		this.buscarPacientePorIdentificacionService = buscarPacientePorIdentificacionService;
 		this.pacienteJpaRepository = pacienteJpaRepository;
@@ -77,7 +76,7 @@ public class PacienteApiController {
 	@Operation(summary = "Registrar paciente", description = "Crea un paciente. La identificación debe ser única.")
 	@PostMapping
 	public ResponseEntity<RegisterNewPatientResponse> registrar(@Valid @RequestBody RegisterPacienteRequest request) {
-		UUID id = registerNewPatientInputPort.execute(request);
+		UUID id = registerNewPatientInputPort.execute(registerPacienteRequestMapper.toInputPort(request));
 		String mensaje = messageCatalog.getUserMessage(MessagesEnum.PACIENTE_REGISTRADO_OK, LocaleContextHolder.getLocale());
 		return ResponseEntity.status(HttpStatus.CREATED)
 				.body(new RegisterNewPatientResponse(MessagesEnum.PACIENTE_REGISTRADO_OK.getCode(), mensaje, id));
@@ -102,7 +101,7 @@ public class PacienteApiController {
 	public ResponseEntity<PacienteResponse> actualizar(
 			@PathVariable UUID id,
 			@Valid @RequestBody RegisterPacienteRequest request) {
-		updatePacienteInputPort.execute(id, request);
+		updatePacienteInputPort.execute(id, registerPacienteRequestMapper.toInputPort(request));
 		var jpa = pacienteJpaRepository.findById(id)
 				.orElseThrow(() -> MicroRMException.of(MessagesEnum.PACIENTE_NO_ENCONTRADO));
 		return ResponseEntity.ok(PacienteResponse.fromJpa(jpa, microRmClock));

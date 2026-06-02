@@ -1,4 +1,4 @@
-package co.hospital.MicroRM.infrastructure.persistence.mapper.dto;
+package co.hospital.MicroRM.infrastructure.controller.paciente;
 
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
@@ -8,8 +8,7 @@ import jakarta.validation.constraints.Size;
 import java.time.LocalDate;
 
 /**
- * Registro de paciente alineado con {@code microlab.paciente}.
- * Validación de negocio adicional (correo .com/.co, duplicado de documento) en {@code ValidateRegisterNewPatient}.
+ * Cuerpo HTTP para registro/actualización de paciente (capa presentación), alineado con UcoParking {@code RegisterNewStudentRequest}.
  */
 public record RegisterPacienteRequest(
 		@NotBlank @Size(max = 20) String numeroIdentificacion,

@@ -15,7 +15,9 @@ Backend **MicroRM** con paquetes alineados al **diagrama de arquitectura MicroRM
 | `infrastructure` → **persistence** → repository, adapter, entity, sql, mapper | `...infrastructure.persistence.repository`, `...adapter.sql.jpa`, `...entity`, `...sql`, `...mapper` |
 | **crossscutting** | `...crossscutting` |
 
-Los DTO de request/response compartidos con la API REST siguen hoy en `infrastructure.persistence.mapper.dto` (persistencia/consulta); si el curso exige `inputport.dto` por caso de uso, se puede migrar en un siguiente paso.
+Los **DTO REST** (requests/responses) viven en `infrastructure.controller.<módulo>` junto a los controllers. Los **TO de aplicación** (entrada a casos de uso) están en `features.<caso>.application.inputport.dto`. Los mappers MapStruct de request → input TO están en `infrastructure.controller.<módulo>.mapper`; el mapeo dominio ↔ entidad JPA va en `features.<caso>.application.usecase.mapper` y los mappers JPA en `infrastructure.persistence.mapper` (patrón alineado a UcoParking).
+
+**Fechas y zona horaria:** en persistencia y dominio se usan `Instant` / `TIMESTAMPTZ` (un instante inequívoco). En las **respuestas JSON** de paciente y muestra, los campos de fecha-hora se exponen como `OffsetDateTime` en **America/Bogota** (ISO-8601 con `-05:00`), usando `MicroRMBusinessTime.toOffsetDateTime`. Los **POST** pueden seguir enviando `fechaHoraToma` como `Instant` en JSON (p. ej. terminado en `Z`). `spring.jackson.time-zone` y `hibernate.jdbc.time_zone` están en `America/Bogota` en `application.properties`.
 
 ## Comandos
 

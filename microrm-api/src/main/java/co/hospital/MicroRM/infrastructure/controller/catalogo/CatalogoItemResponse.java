@@ -1,4 +1,4 @@
-package co.hospital.MicroRM.infrastructure.persistence.mapper.dto;
+package co.hospital.MicroRM.infrastructure.controller.catalogo;
 
 import io.swagger.v3.oas.annotations.media.Schema;
 

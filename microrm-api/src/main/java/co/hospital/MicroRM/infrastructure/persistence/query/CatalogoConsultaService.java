@@ -1,6 +1,6 @@
 package co.hospital.MicroRM.infrastructure.persistence.query;
 
-import co.hospital.MicroRM.infrastructure.persistence.mapper.dto.CatalogoItemResponse;
+import co.hospital.MicroRM.infrastructure.controller.catalogo.CatalogoItemResponse;
 import co.hospital.MicroRM.infrastructure.persistence.sql.EpsJpaRepository;
 import co.hospital.MicroRM.infrastructure.persistence.sql.SexoJpaRepository;
 import co.hospital.MicroRM.infrastructure.persistence.sql.SitioAnatomicoJpaRepository;

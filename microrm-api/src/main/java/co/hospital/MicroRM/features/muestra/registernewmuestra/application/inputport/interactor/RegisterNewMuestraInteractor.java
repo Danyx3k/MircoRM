@@ -3,7 +3,7 @@ package co.hospital.MicroRM.features.muestra.registernewmuestra.application.inpu
 import co.hospital.MicroRM.features.muestra.registernewmuestra.application.inputport.RegisterNewMuestraInputPort;
 import co.hospital.MicroRM.features.muestra.registernewmuestra.application.usecase.domain.RegisterNewMuestraUseCase;
 import co.hospital.MicroRM.infrastructure.persistence.entity.MuestraEntity;
-import co.hospital.MicroRM.infrastructure.persistence.mapper.dto.RegisterMuestraRequest;
+import co.hospital.MicroRM.features.muestra.application.inputport.dto.RegisterMuestraInputTO;
 import org.springframework.stereotype.Service;
 
 import java.util.UUID;
@@ -18,7 +18,7 @@ public class RegisterNewMuestraInteractor implements RegisterNewMuestraInputPort
 	}
 
 	@Override
-	public UUID execute(RegisterMuestraRequest data) {
+	public UUID execute(RegisterMuestraInputTO data) {
 		MuestraEntity entity = new MuestraEntity();
 		entity.setIdPaciente(data.idPaciente());
 		entity.setIdTipoMuestra(data.idTipoMuestra());

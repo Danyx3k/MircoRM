@@ -1,10 +1,11 @@
 package co.hospital.MicroRM.infrastructure.persistence.query;
 
 import co.hospital.MicroRM.crossscutting.exception.MicroRMException;
-import co.hospital.MicroRM.crossscutting.messagescatalog.MessagesEnum;
-import co.hospital.MicroRM.infrastructure.persistence.mapper.dto.MuestraResumenResponse;
-import co.hospital.MicroRM.infrastructure.persistence.mapper.dto.PacienteBusquedaResponse;
 import co.hospital.MicroRM.crossscutting.helper.PacienteEdadCalculator;
+import co.hospital.MicroRM.crossscutting.messagescatalog.MessagesEnum;
+import co.hospital.MicroRM.crossscutting.time.MicroRMBusinessTime;
+import co.hospital.MicroRM.infrastructure.controller.muestra.MuestraResumenResponse;
+import co.hospital.MicroRM.infrastructure.controller.paciente.PacienteBusquedaResponse;
 import co.hospital.MicroRM.infrastructure.persistence.sql.MuestraJpaRepository;
 import co.hospital.MicroRM.infrastructure.persistence.sql.PacienteJpaRepository;
 import co.hospital.MicroRM.infrastructure.persistence.sql.entity.MuestraJPAEntity;
@@ -63,6 +64,6 @@ public class BuscarPacientePorIdentificacionService {
 				m.getTipoMuestra().getNombre(),
 				m.getEstado().getNombre(),
 				m.getSitioAnatomico().getNombre(),
-				m.getFechaHoraToma());
+				MicroRMBusinessTime.toOffsetDateTime(m.getFechaHoraToma()));
 	}
 }

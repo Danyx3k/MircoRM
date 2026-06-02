@@ -1,6 +1,6 @@
 package co.hospital.MicroRM.infrastructure.persistence.query;
 
-import co.hospital.MicroRM.infrastructure.persistence.mapper.dto.ColaboradorSesionResponse;
+import co.hospital.MicroRM.infrastructure.controller.sesion.ColaboradorSesionResponse;
 import co.hospital.MicroRM.infrastructure.persistence.sql.entity.ColaboradorJPAEntity;
 import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.stereotype.Service;

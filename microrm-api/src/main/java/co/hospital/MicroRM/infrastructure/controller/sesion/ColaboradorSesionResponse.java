@@ -1,4 +1,4 @@
-package co.hospital.MicroRM.infrastructure.persistence.mapper.dto;
+package co.hospital.MicroRM.infrastructure.controller.sesion;
 
 import java.util.UUID;
 

@@ -6,7 +6,7 @@ import co.hospital.MicroRM.features.paciente.registernewpatient.application.usec
 import co.hospital.MicroRM.features.paciente.registernewpatient.application.usecase.domain.validator.ValidateRegisterNewPatient;
 import co.hospital.MicroRM.features.paciente.updatepatient.application.usecase.UpdatePacienteUseCase;
 import co.hospital.MicroRM.infrastructure.persistence.entity.PacienteEntity;
-import co.hospital.MicroRM.infrastructure.persistence.mapper.dto.RegisterPacienteRequest;
+import co.hospital.MicroRM.features.paciente.application.inputport.dto.RegisterPacienteInputTO;
 import co.hospital.MicroRM.infrastructure.persistence.query.MicrolabCatalogResolver;
 import co.hospital.MicroRM.infrastructure.persistence.repository.PacienteRepository;
 import org.springframework.stereotype.Service;
@@ -32,7 +32,7 @@ public class UpdatePacienteUseCaseImpl implements UpdatePacienteUseCase {
 
 	@Override
 	@Transactional
-	public PacienteEntity execute(UUID id, RegisterPacienteRequest request) {
+	public PacienteEntity execute(UUID id, RegisterPacienteInputTO request) {
 		RegisterNewPatientDomain datos = RegisterNewPatientDomain.from(request);
 		validateRegisterNewPatient.validate(datos);
 		if (!pacienteRepository.existsById(id)) {

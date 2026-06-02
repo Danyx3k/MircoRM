@@ -1,5 +1,6 @@
-package co.hospital.MicroRM.infrastructure.persistence.mapper.dto;
+package co.hospital.MicroRM.infrastructure.controller.paciente;
 
+import co.hospital.MicroRM.infrastructure.controller.muestra.MuestraResumenResponse;
 import io.swagger.v3.oas.annotations.media.Schema;
 
 import java.time.LocalDate;

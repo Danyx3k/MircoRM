@@ -1,6 +1,6 @@
 package co.hospital.MicroRM.infrastructure.controller.catalogo;
 
-import co.hospital.MicroRM.infrastructure.persistence.mapper.dto.CatalogoItemResponse;
+import co.hospital.MicroRM.infrastructure.controller.catalogo.CatalogoItemResponse;
 import co.hospital.MicroRM.infrastructure.persistence.query.CatalogoConsultaService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;

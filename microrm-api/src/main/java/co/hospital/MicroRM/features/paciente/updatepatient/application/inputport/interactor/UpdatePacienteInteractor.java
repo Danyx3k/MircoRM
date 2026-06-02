@@ -3,7 +3,7 @@ package co.hospital.MicroRM.features.paciente.updatepatient.application.inputpor
 import co.hospital.MicroRM.features.paciente.updatepatient.application.inputport.UpdatePacienteInputPort;
 import co.hospital.MicroRM.features.paciente.updatepatient.application.usecase.UpdatePacienteUseCase;
 import co.hospital.MicroRM.infrastructure.persistence.entity.PacienteEntity;
-import co.hospital.MicroRM.infrastructure.persistence.mapper.dto.RegisterPacienteRequest;
+import co.hospital.MicroRM.features.paciente.application.inputport.dto.RegisterPacienteInputTO;
 import org.springframework.stereotype.Service;
 
 import java.util.UUID;
@@ -18,7 +18,7 @@ public class UpdatePacienteInteractor implements UpdatePacienteInputPort {
 	}
 
 	@Override
-	public PacienteEntity execute(UUID id, RegisterPacienteRequest request) {
+	public PacienteEntity execute(UUID id, RegisterPacienteInputTO request) {
 		return useCase.execute(id, request);
 	}
 }

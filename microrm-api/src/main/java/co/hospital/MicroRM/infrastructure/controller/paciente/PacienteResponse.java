@@ -1,12 +1,14 @@
-package co.hospital.MicroRM.infrastructure.persistence.mapper.dto;
+package co.hospital.MicroRM.infrastructure.controller.paciente;
 
 import co.hospital.MicroRM.crossscutting.helper.PacienteEdadCalculator;
+import co.hospital.MicroRM.crossscutting.time.MicroRMBusinessTime;
+import co.hospital.MicroRM.infrastructure.persistence.entity.PacienteEntity;
 import co.hospital.MicroRM.infrastructure.persistence.sql.entity.PacienteJPAEntity;
 import io.swagger.v3.oas.annotations.media.Schema;
 
 import java.time.Clock;
-import java.time.Instant;
 import java.time.LocalDate;
+import java.time.OffsetDateTime;
 import java.util.UUID;
 
 @Schema(description = "Paciente (lectura)")
@@ -23,10 +25,12 @@ public record PacienteResponse(
 		String celular,
 		String correo,
 		String observacionClinica,
-		Instant fechaCreacion,
-		Instant fechaActualizacion) {
+		@Schema(description = "Auditoría: creación en America/Bogota")
+		OffsetDateTime fechaCreacion,
+		@Schema(description = "Auditoría: última actualización en America/Bogota")
+		OffsetDateTime fechaActualizacion) {
 
-	public static PacienteResponse from(co.hospital.MicroRM.infrastructure.persistence.entity.PacienteEntity e, Clock clock) {
+	public static PacienteResponse from(PacienteEntity e, Clock clock) {
 		return new PacienteResponse(
 				e.getId(),
 				e.getNumeroIdentificacion(),
@@ -40,8 +44,8 @@ public record PacienteResponse(
 				e.getCelular(),
 				e.getCorreo(),
 				e.getObservacionClinica(),
-				e.getFechaCreacion(),
-				e.getFechaActualizacion());
+				MicroRMBusinessTime.toOffsetDateTime(e.getFechaCreacion()),
+				MicroRMBusinessTime.toOffsetDateTime(e.getFechaActualizacion()));
 	}
 
 	public static PacienteResponse fromJpa(PacienteJPAEntity jpa, Clock clock) {
@@ -59,7 +63,7 @@ public record PacienteResponse(
 				jpa.getCelular(),
 				jpa.getCorreo(),
 				jpa.getObservacionClinica(),
-				jpa.getFechaCreacion(),
-				jpa.getFechaActualizacion());
+				MicroRMBusinessTime.toOffsetDateTime(jpa.getFechaCreacion()),
+				MicroRMBusinessTime.toOffsetDateTime(jpa.getFechaActualizacion()));
 	}
 }

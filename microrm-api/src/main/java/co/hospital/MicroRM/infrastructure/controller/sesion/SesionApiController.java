@@ -1,6 +1,6 @@
 package co.hospital.MicroRM.infrastructure.controller.sesion;
 
-import co.hospital.MicroRM.infrastructure.persistence.mapper.dto.ColaboradorSesionResponse;
+import co.hospital.MicroRM.infrastructure.controller.sesion.ColaboradorSesionResponse;
 import co.hospital.MicroRM.infrastructure.persistence.query.ColaboradorSesionService;
 import co.hospital.MicroRM.infrastructure.security.MicroRmAuthProperties;
 import io.swagger.v3.oas.annotations.Operation;

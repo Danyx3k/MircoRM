@@ -1,8 +1,9 @@
 package co.hospital.MicroRM.infrastructure.persistence.query;
 
-import co.hospital.MicroRM.infrastructure.persistence.mapper.dto.MuestraResumenResponse;
-import co.hospital.MicroRM.infrastructure.persistence.mapper.dto.PacienteConMuestrasResponse;
-import co.hospital.MicroRM.infrastructure.persistence.mapper.dto.PacienteResumenResponse;
+import co.hospital.MicroRM.crossscutting.time.MicroRMBusinessTime;
+import co.hospital.MicroRM.infrastructure.controller.muestra.MuestraResumenResponse;
+import co.hospital.MicroRM.infrastructure.controller.paciente.PacienteConMuestrasResponse;
+import co.hospital.MicroRM.infrastructure.controller.paciente.PacienteResumenResponse;
 import co.hospital.MicroRM.infrastructure.persistence.sql.MuestraJpaRepository;
 import co.hospital.MicroRM.infrastructure.persistence.sql.PacienteJpaRepository;
 import org.springframework.data.domain.Sort;
@@ -53,7 +54,7 @@ public class ListPacientesConsultaService {
 									m.getTipoMuestra().getNombre(),
 									m.getEstado().getNombre(),
 									m.getSitioAnatomico().getNombre(),
-									m.getFechaHoraToma()))
+									MicroRMBusinessTime.toOffsetDateTime(m.getFechaHoraToma())))
 							.toList();
 					return new PacienteConMuestrasResponse(resumen, muestras);
 				})

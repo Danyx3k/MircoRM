@@ -1,5 +1,6 @@
 package co.hospital.MicroRM.config;
 
+import co.hospital.MicroRM.crossscutting.time.MicroRMBusinessTime;
 import org.springframework.boot.context.properties.ConfigurationProperties;
 
 /**
@@ -10,7 +11,7 @@ public record MicroRMTimeProperties(String businessTimezone) {
 
 	public MicroRMTimeProperties {
 		if (businessTimezone == null || businessTimezone.isBlank()) {
-			businessTimezone = "America/Bogota";
+			businessTimezone = MicroRMBusinessTime.ZONE_ID;
 		}
 	}
 }
