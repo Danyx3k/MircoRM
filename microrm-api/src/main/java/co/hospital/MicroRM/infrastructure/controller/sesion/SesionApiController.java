@@ -1,4 +1,4 @@
-package co.hospital.MicroRM.infrastructure.persistence.controler.sesion;
+package co.hospital.MicroRM.infrastructure.controller.sesion;
 
 import co.hospital.MicroRM.infrastructure.persistence.mapper.dto.ColaboradorSesionResponse;
 import co.hospital.MicroRM.infrastructure.persistence.query.ColaboradorSesionService;

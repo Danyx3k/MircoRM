@@ -1,4 +1,4 @@
-package co.hospital.MicroRM.infrastructure.persistence.controler.muestra;
+package co.hospital.MicroRM.infrastructure.controller.muestra;
 
 import co.hospital.MicroRM.crossscutting.messagescatalog.MessageCatalog;
 import co.hospital.MicroRM.crossscutting.messagescatalog.MessagesEnum;

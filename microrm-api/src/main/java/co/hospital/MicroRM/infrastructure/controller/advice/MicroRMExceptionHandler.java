@@ -1,4 +1,4 @@
-package co.hospital.MicroRM.infrastructure.persistence.controler.advice;
+package co.hospital.MicroRM.infrastructure.controller.advice;
 
 import co.hospital.MicroRM.crossscutting.exception.MicroRMException;
 import co.hospital.MicroRM.crossscutting.messagescatalog.MessagesEnum;

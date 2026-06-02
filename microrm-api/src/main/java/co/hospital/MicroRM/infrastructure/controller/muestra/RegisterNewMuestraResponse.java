@@ -1,4 +1,4 @@
-package co.hospital.MicroRM.infrastructure.persistence.controler.muestra;
+package co.hospital.MicroRM.infrastructure.controller.muestra;
 
 import java.util.UUID;
 

@@ -1,4 +1,4 @@
-package co.hospital.MicroRM.features.paciente.registernewpatient.application.inputport.impl;
+package co.hospital.MicroRM.features.paciente.registernewpatient.application.inputport.interactor;
 
 import co.hospital.MicroRM.features.paciente.registernewpatient.application.inputport.RegisterNewPatientInputPort;
 import co.hospital.MicroRM.features.paciente.registernewpatient.application.usecase.RegisterNewPatientDomain;

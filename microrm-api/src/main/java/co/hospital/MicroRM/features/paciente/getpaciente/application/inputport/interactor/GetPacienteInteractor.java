@@ -1,4 +1,4 @@
-package co.hospital.MicroRM.features.paciente.getpaciente.application.inputport.impl;
+package co.hospital.MicroRM.features.paciente.getpaciente.application.inputport.interactor;
 
 import co.hospital.MicroRM.features.paciente.getpaciente.application.inputport.GetPacienteInputPort;
 import co.hospital.MicroRM.features.paciente.getpaciente.application.usecase.GetPacienteUseCase;

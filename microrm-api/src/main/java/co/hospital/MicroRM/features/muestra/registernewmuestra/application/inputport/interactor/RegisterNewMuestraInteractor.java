@@ -1,4 +1,4 @@
-package co.hospital.MicroRM.features.muestra.registernewmuestra.application.inputport.impl;
+package co.hospital.MicroRM.features.muestra.registernewmuestra.application.inputport.interactor;
 
 import co.hospital.MicroRM.features.muestra.registernewmuestra.application.inputport.RegisterNewMuestraInputPort;
 import co.hospital.MicroRM.features.muestra.registernewmuestra.application.usecase.domain.RegisterNewMuestraUseCase;

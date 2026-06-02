@@ -1,4 +1,4 @@
-package co.hospital.MicroRM.infrastructure.persistence.controler.catalogo;
+package co.hospital.MicroRM.infrastructure.controller.catalogo;
 
 import co.hospital.MicroRM.infrastructure.persistence.mapper.dto.CatalogoItemResponse;
 import co.hospital.MicroRM.infrastructure.persistence.query.CatalogoConsultaService;
