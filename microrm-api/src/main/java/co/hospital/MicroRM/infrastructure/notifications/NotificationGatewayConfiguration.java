@@ -20,20 +20,20 @@ public class NotificationGatewayConfiguration {
 	@Bean(name = "notificationGatewayMailSender")
 	@ConditionalOnProperty(prefix = "app.microrm.notifications", name = "enabled", havingValue = "true")
 	public JavaMailSender notificationGatewayMailSender(NotificationGatewayProperties props) {
-		NotificationGatewayProperties.Brevo b = props.getBrevo();
-		if (!StringUtils.hasText(b.getSmtpLogin())) {
+		NotificationGatewayProperties.SendGrid sg = props.getSendgrid();
+		if (!StringUtils.hasText(sg.getSmtpLogin())) {
 			throw new IllegalStateException(
-					"Con app.microrm.notifications.enabled=true debe definirse BREVO_SMTP_LOGIN / app.microrm.notifications.brevo.smtp-login.");
+					"Con app.microrm.notifications.enabled=true debe definirse SENDGRID_SMTP_LOGIN / app.microrm.notifications.sendgrid.smtp-login (p. ej. apikey).");
 		}
-		if (!StringUtils.hasText(b.getSmtpKey())) {
+		if (!StringUtils.hasText(sg.getApiKey())) {
 			throw new IllegalStateException(
-					"Con app.microrm.notifications.enabled=true debe definirse BREVO_SMTP_KEY / app.microrm.notifications.brevo.smtp-key.");
+					"Con app.microrm.notifications.enabled=true debe definirse SENDGRID_API_KEY / app.microrm.notifications.sendgrid.api-key.");
 		}
 		JavaMailSenderImpl sender = new JavaMailSenderImpl();
-		sender.setHost(b.getSmtpHost().trim());
-		sender.setPort(b.getSmtpPort());
-		sender.setUsername(b.getSmtpLogin().trim());
-		sender.setPassword(b.getSmtpKey());
+		sender.setHost(sg.getSmtpHost().trim());
+		sender.setPort(sg.getSmtpPort());
+		sender.setUsername(sg.getSmtpLogin().trim());
+		sender.setPassword(sg.getApiKey());
 		Properties p = new Properties();
 		p.put("mail.transport.protocol", "smtp");
 		p.put("mail.smtp.auth", "true");
@@ -50,6 +50,6 @@ public class NotificationGatewayConfiguration {
 	public NotificationGateway notificationGateway(
 			@Qualifier("notificationGatewayMailSender") JavaMailSender notificationGatewayMailSender,
 			NotificationGatewayProperties props) {
-		return new BrevoSmtpNotificationGateway(notificationGatewayMailSender, props);
+		return new SendGridSmtpNotificationGateway(notificationGatewayMailSender, props);
 	}
 }

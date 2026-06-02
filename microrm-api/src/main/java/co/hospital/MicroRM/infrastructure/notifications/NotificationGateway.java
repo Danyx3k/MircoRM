@@ -3,7 +3,7 @@ package co.hospital.MicroRM.infrastructure.notifications;
 import java.util.List;
 
 /**
- * Puerta de enlace de notificaciones (correo transaccional). Implementación por defecto: Brevo SMTP.
+ * Puerta de enlace de notificaciones (correo transaccional). Implementación por defecto: SendGrid SMTP.
  */
 public interface NotificationGateway {
 

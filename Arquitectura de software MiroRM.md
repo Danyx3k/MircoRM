@@ -1,4 +1,4 @@
-﻿Documento de Arquitectura de Software (DAS)
+Documento de Arquitectura de Software (DAS)
 
 
 **Proyecto**
@@ -825,7 +825,7 @@ No todos los estilos y patrones tienen el mismo peso en un proyecto. Los que se 
 1. ## ` `<a name="_toc230127400"></a>Nombre
 <Apache Kafka>
 1. ## ` `<a name="_toc230127401"></a>Problema
-<Cuando ocurre un evento clínico significativo, el backend necesita comunicarlo a MongoDB, Brevo y el HIS/LIS simultáneamente. Si estas comunicaciones son síncronas y directas, un fallo temporal en cualquiera de esos sistemas bloquea el flujo principal de registro de resultados del laboratorio.>
+<Cuando ocurre un evento clínico significativo, el backend necesita comunicarlo a MongoDB, SendGrid y el HIS/LIS simultáneamente. Si estas comunicaciones son síncronas y directas, un fallo temporal en cualquiera de esos sistemas bloquea el flujo principal de registro de resultados del laboratorio.>
 1. ## ` `<a name="_toc230127402"></a>Solución
 <Se adopta Apache Kafka 3.13 como broker de eventos central. El backend publica cada evento en Kafka y continúa su flujo sin esperar respuesta. Cada consumidor (auditoría, notificaciones, HIS/LIS) lee el evento de forma independiente, y si falla temporalmente, Kafka retiene el evento en su log persistente hasta que se recupere, sin pérdida de datos.>
 1. ## <a name="_toc230127403"></a>Estilo arquitectónico 4: 
@@ -845,13 +845,13 @@ No todos los estilos y patrones tienen el mismo peso en un proyecto. Los que se 
 1. ## ` `<a name="_toc230127410"></a>Solución
 <Se adopta MongoDB 7 Community Edition instalado localmente en el servidor Windows del hospital, aprovechando su modelo documental de esquema flexible para almacenar eventos de diferentes entidades en una misma colección append-only, integrándose con Spring Boot mediante Spring Data MongoDB.>
 1. ## <a name="_toc230127411"></a>Estilo arquitectónico 4: 
-<Brevo es el servicio externo de envío de notificaciones que abstrae del backend toda la complejidad técnica del envío de alertas clínicas al personal del laboratorio y los médicos tratantes, permitiendo la entrega confiable de mensajes sin que el backend gestione credenciales de servidor de correo.>
+<SendGrid es el servicio externo de envío de notificaciones que abstrae del backend toda la complejidad técnica del envío de alertas clínicas al personal del laboratorio y los médicos tratantes, permitiendo la entrega confiable de mensajes sin que el backend gestione credenciales de servidor de correo.>
 1. ## ` `<a name="_toc230127412"></a>Nombre
-<Brevo>
+<SendGrid>
 1. ## ` `<a name="_toc230127413"></a>Problema
 <El backend necesita enviar alertas clínicas críticas — resultados listos, contaminación de cultivos, organismos de notificación obligatoria — sin asumir la complejidad de gestionar un servidor de correo, credenciales SMTP, mecanismos de reintento y lógica de enrutamiento por canal.>
 1. ## ` `<a name="_toc230127414"></a>Solución
-<Se adopta Brevo API v3 con su capa gratuita permanente de 300 emails diarios, integrándose con Spring Boot mediante su SDK oficial para Java. El backend delega el envío al gateway sin conocer los detalles del canal, y si el hospital cuenta con servidor SMTP propio, Spring Boot JavaMailSender puede sustituirlo sin modificar la lógica del sistema>
+<Se adopta SendGrid SMTP con API Key, integrándose con Spring Boot mediante JavaMailSender. El backend delega el envío al gateway sin conocer los detalles del canal, y si el hospital cuenta con servidor SMTP propio, Spring Boot JavaMailSender puede sustituirlo sin modificar la lógica del sistema>
 1. # <a name="_toc230127415"></a>Justificación alternativa de solución
 <La alternativa de solución propuesta para el sistema de gestión microbiológica MicroRM fue seleccionada porque permite responder de manera adecuada a los requerimientos funcionales y no funcionales identificados durante el análisis del proyecto, especialmente aquellos relacionados con la gestión de muestras microbiológicas, trazabilidad de procesos, seguridad de la información, generación de reportes y control del flujo de trabajo del laboratorio.
 

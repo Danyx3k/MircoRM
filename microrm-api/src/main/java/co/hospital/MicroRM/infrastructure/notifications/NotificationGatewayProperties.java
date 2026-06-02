@@ -3,23 +3,23 @@ package co.hospital.MicroRM.infrastructure.notifications;
 import org.springframework.boot.context.properties.ConfigurationProperties;
 
 /**
- * Propiedades del <em>notification gateway</em> (envío vía Brevo SMTP relay).
+ * Propiedades del <em>notification gateway</em> (envío vía SMTP SendGrid).
  * <p>
- * En Brevo: <strong>SMTP &amp; API</strong> → generar usuario/clave SMTP; el remitente debe estar
- * verificado en <strong>Senders</strong>.
+ * En SendGrid: <strong>Settings → API Keys</strong> para la clave SMTP; el usuario SMTP suele ser el literal
+ * {@code apikey}. El remitente debe estar verificado en SendGrid.
  */
 @ConfigurationProperties(prefix = "app.microrm.notifications")
 public class NotificationGatewayProperties {
 
 	private boolean enabled;
-	/** Dirección From verificada en Brevo (p. ej. noreply@fundacion.org). */
+	/** Dirección From verificada en SendGrid (p. ej. noreply@fundacion.org). */
 	private String fromEmail = "";
 	/**
 	 * Destinatario(s) fijos para avisos de nueva muestra (correos separados por coma).
 	 * Si está vacío y el paciente tiene correo en ficha, se usa ese.
 	 */
 	private String muestraNotifyTo = "";
-	private Brevo brevo = new Brevo();
+	private SendGrid sendgrid = new SendGrid();
 
 	public boolean isEnabled() {
 		return enabled;
@@ -45,22 +45,22 @@ public class NotificationGatewayProperties {
 		this.muestraNotifyTo = muestraNotifyTo;
 	}
 
-	public Brevo getBrevo() {
-		return brevo;
+	public SendGrid getSendgrid() {
+		return sendgrid;
 	}
 
-	public void setBrevo(Brevo brevo) {
-		this.brevo = brevo;
+	public void setSendgrid(SendGrid sendgrid) {
+		this.sendgrid = sendgrid;
 	}
 
-	public static class Brevo {
+	public static class SendGrid {
 
-		private String smtpHost = "smtp-relay.brevo.com";
+		private String smtpHost = "smtp.sendgrid.net";
 		private int smtpPort = 587;
-		/** Usuario SMTP que muestra Brevo (suele ser un correo o identificador SMTP). */
-		private String smtpLogin = "";
-		/** Clave SMTP (no confundir con la API key REST xkeysib-… salvo que Brevo unifique). */
-		private String smtpKey = "";
+		/** SendGrid SMTP username: suele ser el literal {@code apikey}. */
+		private String smtpLogin = "apikey";
+		/** Contraseña SMTP = API Key de SendGrid (permiso Mail Send). */
+		private String apiKey = "";
 
 		public String getSmtpHost() {
 			return smtpHost;
@@ -86,12 +86,12 @@ public class NotificationGatewayProperties {
 			this.smtpLogin = smtpLogin;
 		}
 
-		public String getSmtpKey() {
-			return smtpKey;
+		public String getApiKey() {
+			return apiKey;
 		}
 
-		public void setSmtpKey(String smtpKey) {
-			this.smtpKey = smtpKey;
+		public void setApiKey(String apiKey) {
+			this.apiKey = apiKey;
 		}
 	}
 }

@@ -24,7 +24,8 @@ Copie `application-auth0.example.properties` o exporte:
 | Variable | Ejemplo |
 |----------|---------|
 | `AUTH_ENABLED` | `true` |
-| `AUTH0_ISSUER_URI` | `https://TU-TENANT.us.auth0.com/` |
+| `AUTH0_ISSUER_URI` | `https://TU-TENANT.us.auth0.com/` (con barra final) |
+| `AUTH0_DOMAIN` | **Alternativa a la URI completa** (Infisical): solo el host, p. ej. `TU-TENANT.us.auth0.com`. La API construye `AUTH0_ISSUER_URI` si esta variable está vacía. |
 | `AUTH0_AUDIENCE` | `https://microrm-api/` (mismo Identifier de la API) |
 
 Desarrollo local sin JWT: `AUTH_ENABLED=false` (valor por defecto).

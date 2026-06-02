@@ -4,6 +4,8 @@ Backend **MicroRM** con paquetes alineados al **diagrama de arquitectura MicroRM
 
 - **Paquete raíz:** `co.hospital.MicroRM`
 
+Alineación con el **diagrama de paquetes del arquetipo** (draw.io): ver `documentos/alineacion-diagrama-paquetes-arquetipo.md`.
+
 ## Estructura principal (diagrama de referencia)
 
 | Capa en el diagrama | Paquete |
@@ -22,7 +24,14 @@ Los **DTO REST** (requests/responses) viven en `infrastructure.controller.<módu
 ## Comandos
 
 ```powershell
-cd microrm-api
-.\mvnw.cmd clean compile
-.\mvnw.cmd spring-boot:run
+cd D:\MicroRM
+.\mvnw.cmd -f microrm-api/pom.xml clean compile
+.\mvnw.cmd -f microrm-api/pom.xml spring-boot:run
 ```
+
+## Colección Bruno (demo / profesor)
+
+En el repo:
+
+- **`bruno/MicroRM-API`**: peticiones REST del dominio (pacientes, muestras, catálogos). Ver **`README-PROFESOR.md`**.
+- **`bruno/MicroRM-Infra`**: **WAF (8080)**, comparación con **API directa (8081)**, actuator del **Spring Cloud Gateway**, prefijo **`/micro-rm`**, **Debezium**. Ver **`README-STACK.md`**.

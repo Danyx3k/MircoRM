@@ -1,5 +1,7 @@
 # Documentación MicroRM
 
+Stack tecnológico del backend (versiones y CI, **texto corregido**; incluye **Infisical** y **Strapi** en la documentación): [stack-tecnologico-backend.md](stack-tecnologico-backend.md).
+
 ## Casos de uso
 
 | UC | Método | Ruta |

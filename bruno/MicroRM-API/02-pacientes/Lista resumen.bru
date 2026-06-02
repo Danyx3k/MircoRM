@@ -1,0 +1,11 @@
+meta {
+  name: Lista resumen pacientes
+  type: http
+  seq: 1
+}
+
+get {
+  url: http://localhost:8081/api/v1/pacientes/lista
+  body: none
+  auth: bearer
+}

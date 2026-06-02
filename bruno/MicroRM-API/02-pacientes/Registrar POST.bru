@@ -1,0 +1,26 @@
+meta {
+  name: Registrar paciente (POST)
+  type: http
+  seq: 5
+}
+
+post {
+  url: http://localhost:8081/api/v1/pacientes
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "numeroIdentificacion": "9988776655",
+    "nombre": "Demo",
+    "apellido": "Bruno",
+    "fechaNacimiento": "1995-03-15",
+    "codigoTipoDocumento": "CC",
+    "sexo": "Masculino",
+    "codigoEps": "EPS001",
+    "celular": "3001234567",
+    "correo": "demo.bruno@test.local",
+    "observacionClinica": "Registro de prueba colección Bruno"
+  }
+}

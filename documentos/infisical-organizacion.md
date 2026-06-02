@@ -39,26 +39,28 @@ Evita poner decenas de secretos en la raíz `/` del proyecto: es difícil de man
 MicroRM (proyecto)
 ├── dev | staging | prod   ← entornos de Infisical (pestañas)
 └── (carpetas de secretos, path)
-    └── /microrm/docker      ← todo lo que consume docker/compose.yaml
+    ├── /microrm/docker      ← todo lo que consume docker/compose.yaml
+    └── /microrm/strapi      ← URL y token de API de Strapi (mensajes y parámetros); ver [stack-tecnologico-backend.md](stack-tecnologico-backend.md) §9–10
 ```
 
 | Path en Infisical | Contenido |
 |-------------------|-----------|
-| **`/microrm/docker`** | Todas las variables listadas en [INFISICAL_SECRET_KEYS.md](../docker/INFISICAL_SECRET_KEYS.md): `POSTGRES_PASSWORD`, `AUTH0_ISSUER_URI`, `SENDGRID_API_KEY`, puertos opcionales, etc. |
+| **`/microrm/docker`** | Todas las variables listadas en [INFISICAL_SECRET_KEYS.md](../docker/INFISICAL_SECRET_KEYS.md) bajo “stack Docker”: `POSTGRES_PASSWORD`, `AUTH0_ISSUER_URI`, claves SMTP/notificaciones, puertos opcionales, etc. |
+| **`/microrm/strapi`** | Secretos para el CMS **Strapi** usado como catálogo de **mensajes** y **parámetros** editables: al menos `STRAPI_BASE_URL` y `STRAPI_API_TOKEN` (ver la misma lista de keys en INFISICAL). Separar de `/microrm/docker` permite dar a la API de MicroRM una identidad de máquina que **solo** lee Strapi sin acceso a credenciales de base de datos. |
 
 **Reservas para el futuro** (opcional, cuando haga falta):
 
 | Path | Uso futuro |
 |------|------------|
 | `/microrm/ci` | Secretos solo para pipelines (si algún job necesita claves distintas del stack Docker) |
-| `/microrm/local` | Overrides personales (normalmente no hace falta si cada dev usa `dev`) |
+| `/microrm/strapi` | Credenciales del CMS Strapi (mensajes y parámetros); ver [INFISICAL_SECRET_KEYS.md](../docker/INFISICAL_SECRET_KEYS.md) |
 
 ### Cómo se usa el path con el CLI
 
-Los scripts `docker/scripts/up-with-infisical.*` pasan `--path` al `infisical run`. Por defecto usan **`/`** por compatibilidad; si adoptas la carpeta recomendada, define **antes** de ejecutar:
+Los scripts `docker/scripts/up-with-infisical.*` pasan `--path` al `infisical run`. El valor por defecto en los scripts es **`/microrm/docker`** (sobrescribe con `INFISICAL_SECRET_PATH` en `docker/infisical.run.env` o en la sesión).
 
 ```powershell
-$env:INFISICAL_SECRET_PATH = '/microrm/docker'
+$env:INFISICAL_SECRET_PATH = '/microrm/docker'   # opcional; ya es el default del script
 cd D:\MicroRM\docker\scripts
 .\up-with-infisical.ps1 up -d --build
 ```
@@ -80,6 +82,7 @@ Para no repetirlo: copia `docker/infisical.run.env.example` a `docker/infisical.
 |-----------|-----------|------------------|---------|
 | `microrm-docker-dev` | `dev` | `/microrm/docker` | Lectura |
 | `microrm-ci-github` | `dev` (o el que use el workflow) | `/microrm/docker` | Lectura |
+| `microrm-strapi-readonly` | `dev` (y el que corresponda) | `/microrm/strapi` | Lectura |
 
 - **Desarrollo humano:** suele bastar `infisical login` interactivo.
 - **CI (GitHub Actions):** OIDC o Universal Auth según [infisical-keyvault.md § 7](infisical-keyvault.md).

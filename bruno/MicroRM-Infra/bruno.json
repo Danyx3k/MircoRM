@@ -1,0 +1,6 @@
+{
+  "version": "1",
+  "name": "MicroRM — WAF, Gateway, stack Docker",
+  "type": "collection",
+  "ignore": ["node_modules", ".git"]
+}

@@ -1,0 +1,26 @@
+meta {
+  name: Actualizar paciente (PUT)
+  type: http
+  seq: 6
+}
+
+put {
+  url: http://localhost:8081/api/v1/pacientes/00000000-0000-0000-0000-000000000001
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "numeroIdentificacion": "9988776655",
+    "nombre": "Demo",
+    "apellido": "Bruno Actualizado",
+    "fechaNacimiento": "1995-03-15",
+    "codigoTipoDocumento": "CC",
+    "sexo": "Masculino",
+    "codigoEps": "EPS002",
+    "celular": "3001234567",
+    "correo": "demo.bruno@test.local",
+    "observacionClinica": "PUT demo"
+  }
+}

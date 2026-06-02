@@ -8,6 +8,7 @@ import co.hospital.MicroRM.features.paciente.registernewpatient.application.usec
 import co.hospital.MicroRM.features.paciente.registernewpatient.application.usecase.mapper.RegisterNewPatientDomainToPacienteEntityMapper;
 import co.hospital.MicroRM.infrastructure.persistence.entity.PacienteEntity;
 import co.hospital.MicroRM.infrastructure.messaging.domain.PacienteRegistradoEvent;
+import co.hospital.MicroRM.infrastructure.persistence.query.MicrolabCatalogResolver;
 import co.hospital.MicroRM.infrastructure.persistence.repository.PacienteRepository;
 import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.stereotype.Service;
@@ -21,16 +22,19 @@ public class RegisterNewPatientUseCaseImpl implements RegisterNewPatientUseCase 
 	private final PacienteRepository pacienteRepository;
 	private final ValidateRegisterNewPatient validateRegisterNewPatient;
 	private final RegisterNewPatientDomainToPacienteEntityMapper domainToPacienteEntityMapper;
+	private final MicrolabCatalogResolver microlabCatalogResolver;
 	private final ApplicationEventPublisher applicationEventPublisher;
 
 	public RegisterNewPatientUseCaseImpl(
 			PacienteRepository pacienteRepository,
 			ValidateRegisterNewPatient validateRegisterNewPatient,
 			RegisterNewPatientDomainToPacienteEntityMapper domainToPacienteEntityMapper,
+			MicrolabCatalogResolver microlabCatalogResolver,
 			ApplicationEventPublisher applicationEventPublisher) {
 		this.pacienteRepository = pacienteRepository;
 		this.validateRegisterNewPatient = validateRegisterNewPatient;
 		this.domainToPacienteEntityMapper = domainToPacienteEntityMapper;
+		this.microlabCatalogResolver = microlabCatalogResolver;
 		this.applicationEventPublisher = applicationEventPublisher;
 	}
 
@@ -41,7 +45,7 @@ public class RegisterNewPatientUseCaseImpl implements RegisterNewPatientUseCase 
 		if (pacienteRepository.existsByNumeroIdentificacionIgnoreCase(data.getNumeroIdentificacion())) {
 			throw MicroRMException.of(MessagesEnum.PACIENTE_IDENTIFICACION_DUPLICADA);
 		}
-		PacienteEntity entity = domainToPacienteEntityMapper.toEntity(data);
+		PacienteEntity entity = domainToPacienteEntityMapper.toEntity(data, microlabCatalogResolver);
 		pacienteRepository.create(entity);
 		applicationEventPublisher.publishEvent(
 				new PacienteRegistradoEvent(data.getId(), data.getNumeroIdentificacion()));

@@ -3,30 +3,39 @@ package co.hospital.MicroRM.features.paciente.registernewpatient.application.use
 import co.hospital.MicroRM.features.paciente.registernewpatient.application.usecase.RegisterNewPatientDomain;
 import co.hospital.MicroRM.infrastructure.persistence.entity.PacienteEntity;
 import co.hospital.MicroRM.infrastructure.persistence.query.MicrolabCatalogResolver;
-import org.springframework.stereotype.Component;
+import org.mapstruct.Context;
+import org.mapstruct.Mapper;
+import org.mapstruct.Mapping;
+import org.mapstruct.Named;
 
-@Component
-public class RegisterNewPatientDomainToPacienteEntityMapper {
+import java.util.UUID;
 
-	private final MicrolabCatalogResolver catalogResolver;
+/**
+ * Mapeo dominio → entidad de persistencia con MapStruct. Los UUID de catálogo se resuelven vía
+ * {@link MicrolabCatalogResolver} pasado en cada invocación ({@link Context}).
+ */
+@Mapper(componentModel = "spring")
+public interface RegisterNewPatientDomainToPacienteEntityMapper {
 
-	public RegisterNewPatientDomainToPacienteEntityMapper(MicrolabCatalogResolver catalogResolver) {
-		this.catalogResolver = catalogResolver;
+	@Mapping(target = "idTipoDocumento", source = "codigoTipoDocumento", qualifiedByName = "mapTipoDocumento")
+	@Mapping(target = "idSexo", source = "sexo", qualifiedByName = "mapSexo")
+	@Mapping(target = "idEps", source = "codigoEps", qualifiedByName = "mapEps")
+	@Mapping(target = "fechaCreacion", ignore = true)
+	@Mapping(target = "fechaActualizacion", ignore = true)
+	PacienteEntity toEntity(RegisterNewPatientDomain data, @Context MicrolabCatalogResolver catalogResolver);
+
+	@Named("mapTipoDocumento")
+	default UUID mapTipoDocumento(String codigo, @Context MicrolabCatalogResolver catalogResolver) {
+		return catalogResolver.resolveTipoDocumento(codigo);
 	}
 
-	public PacienteEntity toEntity(RegisterNewPatientDomain data) {
-		PacienteEntity entity = new PacienteEntity();
-		entity.setId(data.getId());
-		entity.setNumeroIdentificacion(data.getNumeroIdentificacion());
-		entity.setIdTipoDocumento(catalogResolver.resolveTipoDocumento(data.getCodigoTipoDocumento()));
-		entity.setIdSexo(catalogResolver.resolveSexo(data.getSexo()));
-		entity.setIdEps(catalogResolver.resolveEps(data.getCodigoEps()));
-		entity.setNombre(data.getNombre());
-		entity.setApellido(data.getApellido());
-		entity.setFechaNacimiento(data.getFechaNacimiento());
-		entity.setCelular(data.getCelular());
-		entity.setCorreo(data.getCorreo());
-		entity.setObservacionClinica(data.getObservacionClinica());
-		return entity;
+	@Named("mapSexo")
+	default UUID mapSexo(String sexo, @Context MicrolabCatalogResolver catalogResolver) {
+		return catalogResolver.resolveSexo(sexo);
+	}
+
+	@Named("mapEps")
+	default UUID mapEps(String codigo, @Context MicrolabCatalogResolver catalogResolver) {
+		return catalogResolver.resolveEps(codigo);
 	}
 }

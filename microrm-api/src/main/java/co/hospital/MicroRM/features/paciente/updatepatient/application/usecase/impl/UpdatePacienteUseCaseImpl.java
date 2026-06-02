@@ -2,6 +2,7 @@ package co.hospital.MicroRM.features.paciente.updatepatient.application.usecase.
 
 import co.hospital.MicroRM.crossscutting.exception.MicroRMException;
 import co.hospital.MicroRM.crossscutting.messagescatalog.MessagesEnum;
+import co.hospital.MicroRM.features.paciente.registernewpatient.application.inputport.mapper.RegisterPacienteInputToDomainMapper;
 import co.hospital.MicroRM.features.paciente.registernewpatient.application.usecase.RegisterNewPatientDomain;
 import co.hospital.MicroRM.features.paciente.registernewpatient.application.usecase.domain.validator.ValidateRegisterNewPatient;
 import co.hospital.MicroRM.features.paciente.updatepatient.application.usecase.UpdatePacienteUseCase;
@@ -20,20 +21,23 @@ public class UpdatePacienteUseCaseImpl implements UpdatePacienteUseCase {
 	private final PacienteRepository pacienteRepository;
 	private final ValidateRegisterNewPatient validateRegisterNewPatient;
 	private final MicrolabCatalogResolver catalogResolver;
+	private final RegisterPacienteInputToDomainMapper inputToDomainMapper;
 
 	public UpdatePacienteUseCaseImpl(
 			PacienteRepository pacienteRepository,
 			ValidateRegisterNewPatient validateRegisterNewPatient,
-			MicrolabCatalogResolver catalogResolver) {
+			MicrolabCatalogResolver catalogResolver,
+			RegisterPacienteInputToDomainMapper inputToDomainMapper) {
 		this.pacienteRepository = pacienteRepository;
 		this.validateRegisterNewPatient = validateRegisterNewPatient;
 		this.catalogResolver = catalogResolver;
+		this.inputToDomainMapper = inputToDomainMapper;
 	}
 
 	@Override
 	@Transactional
 	public PacienteEntity execute(UUID id, RegisterPacienteInputTO request) {
-		RegisterNewPatientDomain datos = RegisterNewPatientDomain.from(request);
+		RegisterNewPatientDomain datos = inputToDomainMapper.toDomain(request, id);
 		validateRegisterNewPatient.validate(datos);
 		if (!pacienteRepository.existsById(id)) {
 			throw MicroRMException.of(MessagesEnum.PACIENTE_NO_ENCONTRADO);

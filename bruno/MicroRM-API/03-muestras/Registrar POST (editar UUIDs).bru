@@ -1,0 +1,20 @@
+meta {
+  name: Registrar muestra (POST)
+  type: http
+  seq: 1
+}
+
+post {
+  url: http://localhost:8081/api/v1/muestras
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "idPaciente": "00000000-0000-0000-0000-000000000001",
+    "idTipoMuestra": "00000000-0000-0000-0000-000000000002",
+    "idSitioAnatomico": "00000000-0000-0000-0000-000000000003",
+    "fechaHoraToma": "2026-06-02T15:30:00.000Z"
+  }
+}

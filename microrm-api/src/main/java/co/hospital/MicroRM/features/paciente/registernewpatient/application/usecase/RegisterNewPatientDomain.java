@@ -1,7 +1,5 @@
 package co.hospital.MicroRM.features.paciente.registernewpatient.application.usecase;
 
-import co.hospital.MicroRM.features.paciente.application.inputport.dto.RegisterPacienteInputTO;
-
 import java.time.LocalDate;
 import java.util.UUID;
 
@@ -19,7 +17,11 @@ public final class RegisterNewPatientDomain {
 	private final String correo;
 	private final String observacionClinica;
 
-	private RegisterNewPatientDomain(
+	/**
+	 * Visible para MapStruct ({@link co.hospital.MicroRM.features.paciente.registernewpatient.application.inputport.mapper.RegisterPacienteInputToDomainMapper}).
+	 * Los textos deben llegar ya normalizados por el mapper.
+	 */
+	public RegisterNewPatientDomain(
 			UUID id,
 			String numeroIdentificacion,
 			String nombre,
@@ -42,36 +44,6 @@ public final class RegisterNewPatientDomain {
 		this.celular = celular;
 		this.correo = correo;
 		this.observacionClinica = observacionClinica;
-	}
-
-	public static RegisterNewPatientDomain from(RegisterPacienteInputTO input) {
-		return new RegisterNewPatientDomain(
-				UUID.randomUUID(),
-				trim(input.numeroIdentificacion()),
-				trim(input.nombre()),
-				trim(input.apellido()),
-				input.fechaNacimiento(),
-				trim(input.codigoTipoDocumento()),
-				trim(input.sexo()),
-				trim(input.codigoEps()),
-				emptyToNull(trimNullable(input.celular())),
-				emptyToNull(trimNullable(input.correo())),
-				emptyToNull(trimNullable(input.observacionClinica())));
-	}
-
-	private static String trim(String value) {
-		return value == null ? null : value.trim();
-	}
-
-	private static String trimNullable(String value) {
-		return value == null ? null : value.trim();
-	}
-
-	private static String emptyToNull(String value) {
-		if (value == null || value.isEmpty()) {
-			return null;
-		}
-		return value;
 	}
 
 	public UUID getId() {

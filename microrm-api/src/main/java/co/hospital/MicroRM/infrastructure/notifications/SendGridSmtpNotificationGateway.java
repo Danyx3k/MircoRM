@@ -11,16 +11,16 @@ import org.springframework.mail.javamail.JavaMailSender;
 import org.springframework.util.StringUtils;
 
 /**
- * Envío de correo a través del relay SMTP de Brevo (notification gateway).
+ * Envío de correo a través del SMTP de SendGrid (notification gateway).
  */
-public final class BrevoSmtpNotificationGateway implements NotificationGateway {
+public final class SendGridSmtpNotificationGateway implements NotificationGateway {
 
-	private static final Logger log = LoggerFactory.getLogger(BrevoSmtpNotificationGateway.class);
+	private static final Logger log = LoggerFactory.getLogger(SendGridSmtpNotificationGateway.class);
 
 	private final JavaMailSender mailSender;
 	private final NotificationGatewayProperties props;
 
-	public BrevoSmtpNotificationGateway(JavaMailSender mailSender, NotificationGatewayProperties props) {
+	public SendGridSmtpNotificationGateway(JavaMailSender mailSender, NotificationGatewayProperties props) {
 		this.mailSender = mailSender;
 		this.props = props;
 	}
@@ -41,7 +41,7 @@ public final class BrevoSmtpNotificationGateway implements NotificationGateway {
 		}
 		if (!StringUtils.hasText(props.getFromEmail())) {
 			throw new IllegalStateException(
-					"Configure app.microrm.notifications.from-email / NOTIFICATIONS_FROM_EMAIL (remitente verificado en Brevo).");
+					"Configure app.microrm.notifications.from-email / NOTIFICATIONS_FROM_EMAIL (remitente verificado en SendGrid).");
 		}
 		SimpleMailMessage message = new SimpleMailMessage();
 		message.setFrom(props.getFromEmail().trim());
@@ -51,7 +51,7 @@ public final class BrevoSmtpNotificationGateway implements NotificationGateway {
 		try {
 			mailSender.send(message);
 		} catch (MailException ex) {
-			log.error("Fallo al enviar correo vía Brevo SMTP a={} subject={}", to, subject, ex);
+			log.error("Fallo al enviar correo vía SendGrid SMTP a={} subject={}", to, subject, ex);
 			throw new IllegalStateException("No se pudo enviar el correo de notificación.", ex);
 		}
 	}

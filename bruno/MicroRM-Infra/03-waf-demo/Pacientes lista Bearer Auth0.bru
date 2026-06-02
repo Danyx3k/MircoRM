@@ -1,0 +1,13 @@
+meta {
+  name: Pacientes lista con Bearer Auth0
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{baseUrl}}/api/v1/pacientes/lista
+  body: none
+  auth: bearer {
+    token: {{accessToken}}
+  }
+}

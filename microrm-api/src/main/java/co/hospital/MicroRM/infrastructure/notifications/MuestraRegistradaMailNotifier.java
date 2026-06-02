@@ -25,7 +25,7 @@ import co.hospital.MicroRM.infrastructure.persistence.repository.MuestraReposito
 import co.hospital.MicroRM.infrastructure.persistence.repository.PacienteRepository;
 
 /**
- * Tras confirmar el registro de una muestra, envía un correo (Brevo SMTP) si el notification gateway está activo.
+ * Tras confirmar el registro de una muestra, envía un correo (SendGrid SMTP) si el notification gateway está activo.
  */
 @Component
 public class MuestraRegistradaMailNotifier {
@@ -56,7 +56,7 @@ public class MuestraRegistradaMailNotifier {
 		NotificationGateway gateway = notificationGatewayProvider.getIfAvailable();
 		if (gateway == null) {
 			log.info(
-					"Correo de nueva muestra no enviado (laboratorio {}): notification gateway inactivo. Defina NOTIFICATIONS_ENABLED=true y credenciales Brevo, o cargue docker/.env (ver application.properties spring.config.import).",
+					"Correo de nueva muestra no enviado (laboratorio {}): notification gateway inactivo. Defina NOTIFICATIONS_ENABLED=true y SENDGRID_API_KEY (Infisical o docker/.env; ver application.properties spring.config.import).",
 					event.numeroLaboratorio());
 			return;
 		}

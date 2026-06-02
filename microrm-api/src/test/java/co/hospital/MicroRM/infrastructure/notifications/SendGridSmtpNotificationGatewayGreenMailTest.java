@@ -16,9 +16,9 @@ import com.icegreen.greenmail.util.GreenMail;
 import com.icegreen.greenmail.util.ServerSetup;
 
 /**
- * SMTP real contra un servidor de prueba en memoria (GreenMail), sin Brevo ni credenciales.
+ * SMTP real contra un servidor de prueba en memoria (GreenMail), sin SendGrid ni credenciales reales.
  */
-class BrevoSmtpNotificationGatewayGreenMailTest {
+class SendGridSmtpNotificationGatewayGreenMailTest {
 
 	private GreenMail greenMail;
 
@@ -57,12 +57,12 @@ class BrevoSmtpNotificationGatewayGreenMailTest {
 
 		NotificationGatewayProperties props = new NotificationGatewayProperties();
 		props.setFromEmail("microrm@test.local");
-		props.getBrevo().setSmtpHost("127.0.0.1");
-		props.getBrevo().setSmtpPort(port);
-		props.getBrevo().setSmtpLogin("user");
-		props.getBrevo().setSmtpKey("secret");
+		props.getSendgrid().setSmtpHost("127.0.0.1");
+		props.getSendgrid().setSmtpPort(port);
+		props.getSendgrid().setSmtpLogin("user");
+		props.getSendgrid().setApiKey("secret");
 
-		BrevoSmtpNotificationGateway gateway = new BrevoSmtpNotificationGateway(mailSender, props);
+		SendGridSmtpNotificationGateway gateway = new SendGridSmtpNotificationGateway(mailSender, props);
 		gateway.sendPlainText(List.of("destino@test.local"), "Prueba MicroRM", "Cuerpo de prueba");
 
 		assertThat(greenMail.waitForIncomingEmail(5000, 1)).isTrue();
